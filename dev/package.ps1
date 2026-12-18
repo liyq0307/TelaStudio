@@ -21,3 +21,9 @@ foreach ($name in 'tela', 'examples', 'models', 'outputs', 'cache', 'logs') {
 }
 Write-Host "已生成 $dist"
 Get-ChildItem -LiteralPath $dist | Select-Object Name, Length | Format-Table -AutoSize
+
+# robocopy returns 1 when files were copied successfully. PowerShell propagates the last
+# native command's exit code, so CI would see exit 1 and mark the step failed. Real errors
+# (>=8) are already thrown above; force a clean success exit here.
+$global:LASTEXITCODE = 0
+exit 0
