@@ -1,0 +1,16 @@
+{
+  "id": "i2v-03_first_last_transition",
+  "mode": "i2v",
+  "title": "首尾帧过渡 · 从低眸到抬头（first + last frame）",
+  "size": "736x1312",
+  "frames": 124,
+  "seed": 42,
+  "audio": "generate",
+  "guide_megapixels": "",
+  "files": {
+    "first_frame": "fl2va_dama_start.png",
+    "last_frame": "fl2va_dama_end.png"
+  },
+  "prompt_file": "prompt.txt",
+  "note": "同时给首帧与尾帧：模型必须在 5.17 s 内从起始姿态过渡到结束姿态，最能检验首尾帧锁定能力。"
+}

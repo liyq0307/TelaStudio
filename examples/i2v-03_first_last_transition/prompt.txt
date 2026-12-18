@@ -1,0 +1,18 @@
+subject_definitions:
+<Subject 1>: The young Renaissance Italian noblewoman in <Picture 1>, keeping her exact face, fair porcelain skin, hazel-brown eyes, sleek dark chestnut hair parted in the center, thin black horizontal headband, black beaded necklace, deep crimson velvet bodice and slate-blue silk sleeves.
+
+summary:
+[first-and-last-frame + audio generation] Handheld vertical phone video that travels from <Picture 1> to <Picture 2> in one continuous 5-second shot.
+
+retention_analysis:
+<Picture 1> (frame 0): fully_preserved - identical start pose, framing, wardrobe and marble cafe table.
+<Picture 2> (final frame): fully_preserved - identical end pose, head angle and lighting.
+
+detailed_description:
+[Shot 1] Natural handheld vertical smartphone video, 24mm lens, golden-hour side light in an old Milanese cafe. The shot opens exactly on <Picture 1>: <Subject 1> sits at a white marble table, chin slightly lowered, both hands resting on the cup. Over the shot she smoothly raises her chin and turns her face toward the lens, her dark chestnut hair sliding back over one shoulder, her eyes finding the camera as her lips part in a calm, confident half-smile, and the shot settles exactly on <Picture 2>. Soft golden light rakes across the marble, the crimson velvet and the beads of her necklace; dust motes drift in the beam. Subtle authentic handheld micro-movement, crisp natural skin texture with visible pores, one continuous shot with no cuts, no morphing, no face changes.
+
+overall_soundscape:
+Quiet old-cafe room tone: a faint porcelain clink, a distant Italian conversation, a light street breeze.
+
+non_diegetic_music:
+N/A

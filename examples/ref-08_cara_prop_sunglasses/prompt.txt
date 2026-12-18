@@ -1,0 +1,20 @@
+subject_definitions:
+<Subject 1> is the young woman in <Picture 1>: her exact face, dark eyes, eyebrows, nose, lips, skin tone and shoulder-length dark hair.
+<Subject 2> is the object in <Picture 2>: a pair of round tortoiseshell sunglasses resting on a small white porcelain espresso cup and saucer, with dark espresso and a thin crema, on a cool grey marble table.
+
+summary:
+[reference generation] Handheld vertical phone video of <Subject 1> seated at a bright modern cafe, picking up <Subject 2> from the marble table and putting the sunglasses on.
+
+retention_analysis:
+<Subject 1> (throughout): identity, face shape, eyes, skin and dark shoulder-length hair fully_preserved from <Picture 1>.
+<Subject 2> (throughout): exact tortoiseshell frame shape, lens tint and the porcelain cup with crema fully_preserved from <Picture 2>.
+Scene: newly composed bright modern cafe interior.
+
+detailed_description:
+[Shot 1] Natural handheld vertical smartphone video, 24mm lens, soft overcast daylight through a cafe window. <Subject 1> sits at a cool grey marble table with a small white porcelain espresso cup in front of her, exactly as in <Picture 2>, with <Subject 2> - the round tortoiseshell sunglasses - resting on the cup. She looks down at the table, smiles faintly, picks the sunglasses up with her right hand, unfolds one arm with a small flick, and slides them onto her face as she lifts her chin toward the lens; the espresso cup settles back onto its saucer with a slight rock. Her dark shoulder-length hair falls softly beside the temples, and the screen light and cafe window reflect in the dark lenses as she puts them on. Crisp skin pores, natural colour grade, one continuous shot with no cuts.
+
+overall_soundscape:
+Quiet modern cafe room tone, a light ceramic clink, the soft click of the sunglasses arm opening, distant street traffic.
+
+non_diegetic_music:
+N/A

@@ -1,0 +1,973 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TELA Studio · MiniMax-H3 本地视频工作台</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-accent="cyan">
+  <div class="bg-stage" aria-hidden="true">
+    <div class="orb orb-a"></div>
+    <div class="orb orb-b"></div>
+    <div class="orb orb-c"></div>
+    <div class="grid-mask"></div>
+    <div class="noise"></div>
+  </div>
+
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">
+          <svg viewBox="0 0 64 64" aria-hidden="true">
+            <defs>
+              <linearGradient id="bmA" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#67f4ff"/><stop offset="1" stop-color="#b06bff"/>
+              </linearGradient>
+              <linearGradient id="bmB" x1="0" y1="1" x2="1" y2="0">
+                <stop offset="0" stop-color="#ff5fd2"/><stop offset="1" stop-color="#4de3ff"/>
+              </linearGradient>
+              <radialGradient id="bmC" cx="0.5" cy="0.5" r="0.5">
+                <stop offset="0" stop-color="#ffffff"/><stop offset="0.45" stop-color="#9ff6ff"/><stop offset="1" stop-color="#4b8dff" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <ellipse cx="32" cy="32" rx="22" ry="9" fill="none" stroke="url(#bmA)" stroke-width="3" transform="rotate(28 32 32)"/>
+            <ellipse cx="32" cy="32" rx="22" ry="9" fill="none" stroke="url(#bmB)" stroke-width="3" transform="rotate(-32 32 32)"/>
+            <circle cx="32" cy="32" r="9" fill="url(#bmC)"/>
+            <circle cx="32" cy="32" r="3.4" fill="#fff"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">TELA</span>
+          <span class="brand-sub">Studio</span>
+        </div>
+        <span class="brand-ver">v1.0</span>
+      </div>
+
+      <button class="sidebar-toggle" id="btn-sidebar-toggle" type="button" title="收起菜单" aria-label="收起菜单">
+        <span class="ico" data-icon="chevron-left"></span><span class="sidebar-toggle-text">收起菜单</span>
+      </button>
+
+      <nav class="nav" id="nav">
+        <button class="nav-item active" data-page="studio" title="创作台">
+          <span class="ico" data-icon="clapper"></span><span>创作台</span><em>Studio</em>
+        </button>
+        <button class="nav-item" data-page="examples" title="示例库">
+          <span class="ico" data-icon="images"></span><span>示例库</span><em>Examples</em>
+          <span class="nav-badge" id="nav-examples-count">9</span>
+        </button>
+        <button class="nav-item" data-page="models" title="模型库">
+          <span class="ico" data-icon="database"></span><span>模型库</span><em>Models</em>
+          <span class="nav-badge warn" id="nav-models-badge" hidden>0</span>
+        </button>
+        <button class="nav-item" data-page="runtime" title="运行中心">
+          <span class="ico" data-icon="activity"></span><span>运行中心</span><em>Runtime</em>
+        </button>
+        <button class="nav-item" data-page="logs" title="日志">
+          <span class="ico" data-icon="terminal"></span><span>日志</span><em>Logs</em>
+        </button>
+        <button class="nav-item" data-page="settings" title="设置">
+          <span class="ico" data-icon="sliders"></span><span>设置</span><em>Settings</em>
+        </button>
+      </nav>
+
+      <div class="sidebar-spacer"></div>
+
+      <div class="engine-card" id="chip-backend" data-state="stopped">
+        <div class="engine-head">
+          <span class="pulse-dot"></span>
+          <span>引擎状态</span>
+          <span class="engine-state" id="chip-backend-text">引擎待命</span>
+        </div>
+        <div class="engine-profile" id="chip-backend-profile" hidden></div>
+        <div class="engine-gpu-row">
+          <span class="ico" data-icon="cpu"></span>
+          <span class="engine-gpu" id="chip-gpu-text">GPU 检测中…</span>
+        </div>
+        <div class="engine-vram"><span>显存</span><b id="chip-vram-text">--</b></div>
+        <div class="vram-bar"><div class="vram-fill" id="chip-vram-fill"></div></div>
+        <button class="engine-link" id="btn-engine-runtime" type="button">打开运行中心<span class="ico" data-icon="arrow-right"></span></button>
+      </div>
+      <div class="sidebar-foot"><span>TELA Studio</span><span class="foot-dot"></span><span>本地视频工作台</span></div>
+
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="topbar-title">
+          <h1 id="page-title">创作台</h1>
+          <p id="page-subtitle">MiniMax-H3 · 本地图生视频 / 参考生视频工作台</p>
+        </div>
+        <div class="topbar-actions">
+          <button class="topbar-btn cinema-btn" id="btn-cinema" type="button" title="打开放映厅">
+            <span class="ico" data-icon="film"></span><span>放映厅</span>
+          </button>
+          <button class="icon-btn" id="btn-stop-backend" data-icon="stop" title="停止引擎并释放显存" hidden></button>
+          <button class="icon-btn" id="btn-refresh" data-icon="refresh" title="刷新状态"></button>
+          <button class="icon-btn" id="btn-about" data-icon="info" title="关于 TELA Studio"></button>
+        </div>
+      </header>
+
+      <div class="page-scroll" id="page-scroll">
+
+        <!-- ================= STUDIO ================= -->
+        <section class="page active" id="page-studio">
+          <div class="studio-grid">
+            <div class="col-left">
+              <section class="card media-card">
+                <div class="card-head">
+                  <div class="mode-tabs" id="mode-tabs">
+                    <div class="mode-glider" id="mode-glider"></div>
+                    <button class="mode-tab active" data-mode="i2v">
+                      <span class="ico" data-icon="image"></span>图生视频
+                    </button>
+                    <button class="mode-tab" data-mode="ref">
+                      <span class="ico" data-icon="layers"></span>参考生视频
+                    </button>
+                    <button class="mode-tab" data-mode="t2v">
+                      <span class="ico" data-icon="sparkles"></span>文生视频
+                    </button>
+                    <button class="mode-tab" data-mode="image">
+                      <span class="ico" data-icon="image"></span>图像
+                    </button>
+                  </div>
+                  <button class="ghost-btn" id="btn-example-quick">
+                    <span class="ico" data-icon="images"></span>示例库
+                  </button>
+                </div>
+
+                <div class="mode-pane active" id="pane-i2v">
+                  <div class="frame-grid">
+                    <div class="frame-slot">
+                      <div class="frame-label"><span class="label-dot cyan"></span>首帧图片<strong>必填</strong></div>
+                      <div class="dropzone" id="drop-first" data-slot="first">
+                        <img class="drop-preview" id="prev-first" alt="" hidden draggable="false">
+                        <div class="drop-empty">
+                          <div class="drop-icon"><span class="ico" data-icon="image"></span></div>
+                          <div class="drop-title">拖拽图片到此处</div>
+                          <div class="drop-sub">或点击选择 · PNG / JPG / WEBP</div>
+                        </div>
+                        <div class="drop-hover"><span>点击更换首帧</span></div>
+                        <button class="mini-btn drop-clear" data-clear="first" type="button">移除</button>
+                      </div>
+                    </div>
+                    <div class="frame-slot">
+                      <div class="frame-label"><span class="label-dot violet"></span>尾帧图片<em>可选 · 首尾过渡</em></div>
+                      <div class="dropzone" id="drop-last" data-slot="last">
+                        <img class="drop-preview" id="prev-last" alt="" hidden draggable="false">
+                        <div class="drop-empty">
+                          <div class="drop-icon"><span class="ico" data-icon="flag"></span></div>
+                          <div class="drop-title">添加尾帧</div>
+                          <div class="drop-sub">不填即为首帧生视频</div>
+                        </div>
+                        <div class="drop-hover"><span>点击更换尾帧</span></div>
+                        <button class="mini-btn drop-clear" data-clear="last" type="button">移除</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="mode-pane" id="pane-ref">
+                  <div class="ref-drop" id="drop-refs">
+                    <div class="ref-drop-icon"><span class="ico" data-icon="layers"></span></div>
+                    <div class="ref-drop-text">
+                      <div class="drop-title">拖拽参考图片 / 视频 / 音频到此处，或点击多选</div>
+                      <div class="drop-sub">顺序即编号：<code>&lt;Picture 1..N&gt;</code> · <code>&lt;Video 1..N&gt;</code> · <code>&lt;Audio 1..N&gt;</code></div>
+                    </div>
+                    <button class="mini-btn" id="btn-clear-refs" type="button">清空</button>
+                  </div>
+                  <div class="ref-list" id="ref-list"></div>
+                  <div class="ref-empty" id="ref-empty">还没有参考素材 · 可以混搭人物图、表演视频与音频</div>
+                </div>
+
+                <div class="mode-pane" id="pane-t2v">
+                  <div class="t2v-empty">
+                    <div class="ref-drop-icon"><span class="ico" data-icon="sparkles"></span></div>
+                    <div class="ref-drop-text">
+                      <div class="drop-title">无需上传素材</div>
+                      <div class="drop-sub">直接输入文字描述画面与声音，生成带音频的视频（AnyFlow 2.0 四步方案）</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="mode-pane" id="pane-image">
+                  <div class="ref-drop img-ref-drop" id="img-drop">
+                    <div class="ref-drop-icon"><span class="ico" data-icon="layers"></span></div>
+                    <div class="ref-drop-text">
+                      <div class="drop-title">拖拽参考图片到此处，或点击多选</div>
+                      <div class="drop-sub">人物 / 服装 / 场景参考 · 最多 4 张 · 不添加即为纯文字生成</div>
+                    </div>
+                    <button class="mini-btn" id="btn-img-refs-clear" type="button">清空</button>
+                  </div>
+                  <div class="ref-list" id="img-ref-list"></div>
+                  <div class="ref-empty" id="img-ref-empty">未添加参考图 · 直接按提示词生成图片；添加 1 张以上变为改图</div>
+                </div>
+              </section>
+
+              <section class="card prompt-card">
+                <div class="card-head">
+                  <div class="card-title">
+                    <span class="title-icon"><span class="ico" data-icon="sparkles"></span></span>
+                    导演提示词
+                    <span class="title-hint" id="prompt-mode-hint">描述动作、镜头与氛围</span>
+                  </div>
+                  <div class="prompt-tools">
+                    <button class="mini-btn" id="btn-six-toggle" type="button">模板</button>
+                    <button class="mini-btn" id="btn-prompt-sample" type="button">插入示例</button>
+                    <button class="mini-btn" id="btn-prompt-clear" type="button">清空</button>
+                  </div>
+                </div>
+                <div class="prompt-editor">
+                  <textarea id="prompt" spellcheck="false" placeholder="描述画面主体的动作、镜头运动、光线与氛围…"></textarea>
+                  <div class="ref-pop" id="ref-pop" hidden></div>
+                </div>
+                <div class="prompt-foot">
+                  <div class="token-chips" id="token-chips"></div>
+                  <div class="prompt-count">
+                    <span><b id="prompt-chars">0</b> 字符</span>
+                    <span class="kbd-hint"><kbd>Ctrl</kbd><kbd>Enter</kbd> 生成</span>
+                  </div>
+                </div>
+                <div class="six-row" id="six-row" hidden>
+                  <span class="six-label">六段式模板</span>
+                  <button class="six-chip" data-section="subject_definitions" title="subject_definitions">主体定义</button>
+                  <button class="six-chip" data-section="summary" title="summary">内容概述</button>
+                  <button class="six-chip" data-section="retention_analysis" title="retention_analysis">保留分析</button>
+                  <button class="six-chip" data-section="detailed_description" title="detailed_description">详细描述</button>
+                  <button class="six-chip" data-section="overall_soundscape" title="overall_soundscape">环境音效</button>
+                  <button class="six-chip" data-section="non_diegetic_music" title="non_diegetic_music">配乐</button>
+                </div>
+              </section>
+
+              <section class="card prompt-card image-prompt-card" id="image-prompt-card" hidden>
+                <div class="card-head">
+                  <div class="card-title">
+                    <span class="title-icon"><span class="ico" data-icon="image"></span></span>
+                    画面描述
+                    <span class="title-hint" id="img-mode-note">直接描述画面内容、风格与文字</span>
+                  </div>
+                  <div class="prompt-tools">
+                    <button class="mini-btn" id="btn-img-prompt-sample" type="button">插入示例</button>
+                    <button class="mini-btn" id="btn-img-prompt-clear" type="button">清空</button>
+                  </div>
+                </div>
+                <div class="prompt-editor">
+                  <textarea id="img-prompt" class="image-prompt" spellcheck="false" placeholder="例如：极简主义字体海报，米白棉纸质感，黑色粗体标题写着 &quot;MILANO DESIGN WEEK&quot;，中央深红色几何拱形……"></textarea>
+                </div>
+                <div class="prompt-foot">
+                  <div class="prompt-count" style="margin-left:auto">
+                    <span><b id="img-prompt-chars">0</b> 字符</span>
+                    <span class="kbd-hint"><kbd>Ctrl</kbd><kbd>Enter</kbd> 生成</span>
+                  </div>
+                </div>
+              </section>
+            </div>
+
+            <div class="col-right">
+              <section class="card console-card">
+                <div class="card-head">
+                  <div class="card-title">
+                    <span class="title-icon"><span class="ico" data-icon="sliders"></span></span>
+                    渲染控制台
+                  </div>
+                  <div class="console-head-actions">
+                    <span class="console-mode" id="console-mode">图生视频</span>
+                    <button class="mini-btn" id="btn-advanced" type="button">高级参数</button>
+                  </div>
+                </div>
+
+                <div class="field-block">
+                  <div class="field-label">加速方案<span class="field-note" id="profile-note"></span></div>
+                  <div class="profile-grid" id="profile-grid"></div>
+                </div>
+
+                <div class="console-row">
+                  <div class="field-block">
+                    <div class="field-label">采样步数<span class="field-note" id="steps-note"></span></div>
+                    <div class="stepper">
+                      <button id="steps-minus" type="button">−</button>
+                      <input id="steps-input" type="number" min="1" max="64" step="1" value="8">
+                      <button id="steps-plus" type="button">+</button>
+                    </div>
+                    <div class="choice-chips" id="steps-chips"></div>
+                  </div>
+                  <div class="field-block">
+                    <div class="field-label">引导强度<span class="field-note" id="cfg-note">当前方案固定 1.0</span></div>
+                    <div class="stepper">
+                      <button id="cfg-minus" type="button">−</button>
+                      <input id="cfg-input" type="number" min="0" max="20" step="0.1" value="1">
+                      <button id="cfg-plus" type="button">+</button>
+                    </div>
+                    <div class="choice-chips"><span class="mini-tag" id="sampler-tag">euler 采样 · 偏移 6/3</span></div>
+                  </div>
+                </div>
+
+                <div id="advanced-group" hidden>
+                  <div class="field-block">
+                    <div class="field-label">画面规格<span class="field-note" id="size-note">736×1024 · 3:4</span></div>
+                    <div class="ratio-grid" id="ratio-grid"></div>
+                  </div>
+
+                  <div class="field-block">
+                    <div class="field-label">时长<span class="field-note">24 fps · 17k+5 帧</span></div>
+                    <div class="duration-row" id="duration-row"></div>
+                  </div>
+
+                  <div class="field-block">
+                    <div class="field-label">长视频分窗<span class="field-note">0 = 自动 · 帧数超过窗口才分段生成</span></div>
+                    <div class="console-row">
+                      <label class="input-wrap"><span>每段帧数</span><input id="wf-input" type="number" min="0" max="1200" step="1" value="0"></label>
+                      <label class="input-wrap"><span>段间重叠帧数</span><input id="wo-input" type="number" min="0" max="300" step="1" value="0"></label>
+                    </div>
+                  </div>
+
+                  <div class="field-block">
+                    <div class="field-label">视频续写<span class="field-note">以已有视频的结尾为起点继续生成（可选）</span></div>
+                    <div class="seed-row">
+                      <input id="extend-input" type="text" value="" placeholder="未选择视频（留空则不续写）" readonly>
+                      <button class="ghost-btn" id="btn-extend-pick" type="button" style="height:34px;flex:none">选择视频</button>
+                    </div>
+                  </div>
+
+                  <div class="console-row">
+                    <div class="field-block">
+                      <div class="field-label">随机种子<span class="field-note">-1 为随机</span></div>
+                      <div class="seed-row">
+                        <input id="seed-input" type="number" value="-1">
+                        <button class="icon-btn small" id="seed-dice" data-icon="shuffle" title="随机种子" type="button"></button>
+                      </div>
+                    </div>
+                    <div class="field-block">
+                      <div class="field-label">音频<span class="field-note">32 kHz 立体声</span></div>
+                      <div class="segmented" id="audio-seg">
+                        <button data-audio="generate" class="active" type="button">生成音频</button>
+                        <button data-audio="forced" type="button" hidden>沿用原声</button>
+                        <button data-audio="none" type="button">静音</button>
+                      </div>
+                    </div>
+                  </div>
+
+                </div>
+
+                <div class="field-block" id="ref-mp-block" hidden>
+                  <div class="field-label">参考分辨率<span class="field-note">越高越贴近参考素材</span></div>
+                  <div class="segmented" id="ref-mp-seg">
+                    <button data-mp="" class="active" type="button">自动</button>
+                    <button data-mp="0.92" type="button">高 · 0.92MP</button>
+                    <button data-mp="0.57" type="button">中 · 0.57MP</button>
+                    <button data-mp="0.23" type="button">低 · 0.23MP</button>
+                  </div>
+                </div>
+
+                <div class="field-block" id="refmod-block" hidden>
+                  <div class="field-label">参考预设<span class="field-note">提前处理好 · 生成时免重复处理</span>
+                    <button class="mini-btn refmod-bake-btn" id="btn-refmod-bake" type="button">新建参考预设</button>
+                  </div>
+                  <div class="choice-chips" id="refmod-chips"></div>
+                </div>
+
+              </section>
+
+              <section class="card console-card image-console-card" id="image-console" hidden>
+                <div class="card-head">
+                  <div class="card-title">
+                    <span class="title-icon"><span class="ico" data-icon="sliders"></span></span>
+                    图像控制台
+                  </div>
+                  <div class="console-head-actions">
+                    <div class="segmented img-profile-seg" id="img-profile-seg">
+                      <button data-profile="img_ideogram" class="active" type="button">Ideogram 4.6</button>
+                      <button data-profile="img_h3_hd" type="button">H3 超清</button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="field-block">
+                  <div class="field-label">画面尺寸<span class="field-note" id="img-size-note"></span></div>
+                  <div class="segmented img-size-seg" id="img-size-seg"></div>
+                </div>
+
+                <div class="field-block" id="img-snapback-block" hidden>
+                  <div class="field-label">背景处理<span class="field-note" id="img-snapback-note">单图改图时决定未修改区域是否保持原样</span></div>
+                  <div class="segmented" id="img-snapback-seg">
+                    <button data-snap="on" class="active" type="button">锁定原背景</button>
+                    <button data-snap="off" type="button">自由重绘</button>
+                  </div>
+                </div>
+
+                <div class="console-row img-params-row">
+                  <label class="input-wrap"><span>生成数量</span>
+                    <select id="img-count"><option value="1">1 张</option><option value="2">2 张</option><option value="4">4 张</option></select>
+                  </label>
+                  <label class="input-wrap"><span>步数</span><input id="img-steps" type="number" min="4" max="40" step="1" value="12"></label>
+                  <label class="input-wrap"><span>随机种子</span><input id="img-seed" type="number" value="-1"></label>
+                </div>
+
+                <div class="image-actions">
+                  <button class="primary-btn img-generate-btn" id="btn-image-generate" type="button">
+                    <span class="ico" data-icon="sparkles"></span><span id="img-gen-label">生成图像</span>
+                  </button>
+                  <span class="hint" id="img-gen-hint">首次使用会自动加载图像模型（约 9 GB）</span>
+                </div>
+                <div class="image-missing" id="img-missing" hidden>
+                  <span class="ico" data-icon="alert"></span>
+                  <div><b>缺少图像模型</b><span id="img-missing-text">需要当前图像方案的模型文件</span></div>
+                  <button class="mini-btn" id="btn-img-to-models" type="button">前往模型库下载</button>
+                </div>
+              </section>
+
+              <section class="card recent-card">
+                <div class="card-head">
+                  <div class="card-title"><span class="title-icon"><span class="ico" data-icon="film"></span></span>最近作品 <em id="history-count">0</em></div>
+                  <span class="hint">自动归档 · 点击回放</span>
+                </div>
+                <div class="history-rail" id="history-rail"></div>
+              </section>
+
+              <section class="card image-result-card" id="image-result-card" hidden>
+                <div class="card-head">
+                  <div class="card-title"><span class="title-icon"><span class="ico" data-icon="images"></span></span>生成结果</div>
+                  <div class="image-result-actions">
+                    <span class="hint" id="img-result-meta"></span>
+                    <button class="mini-btn" id="btn-img-open-outputs" type="button">输出目录</button>
+                  </div>
+                </div>
+                <div class="image-empty" id="img-empty">
+                  <div class="empty-reel"><span class="reel-core"><span class="ico" data-icon="image"></span></span></div>
+                  <div class="empty-title">还没有生成图像</div>
+                  <div class="empty-desc">写好画面描述并点击「生成图像」；结果会保存到输出目录</div>
+                </div>
+                <div class="image-gallery" id="img-gallery" hidden></div>
+              </section>
+            </div>
+          </div>
+
+        </section>
+
+        <!-- ================= EXAMPLES ================= -->
+        <section class="page" id="page-examples">
+          <div class="page-toolbar">
+            <div class="filter-chips" id="example-filters">
+              <button class="chip-btn active" data-filter="all" type="button">全部 <em id="ex-count-all">0</em></button>
+              <button class="chip-btn" data-filter="i2v" type="button">图生视频</button>
+              <button class="chip-btn" data-filter="ref" type="button">参考生视频</button>
+            </div>
+            <div class="hint">每个示例包含素材、六段式提示词与实测参数，一键载入创作台</div>
+          </div>
+          <div class="examples-grid" id="examples-grid"></div>
+        </section>
+
+        <!-- ================= MODELS ================= -->
+        <section class="page" id="page-models">
+          <div class="models-overview">
+            <div class="card overview-card">
+              <div class="ov-label">核心模型就绪</div>
+              <div class="ov-value"><span id="models-ready">0</span><span class="ov-sep">/</span><span id="models-total">0</span></div>
+              <div class="progress slim"><div class="progress-fill" id="models-ready-bar"></div></div>
+              <div class="ov-sub" id="models-size-summary">--</div>
+            </div>
+            <div class="card overview-card">
+              <div class="ov-label">已就绪体积</div>
+              <div class="ov-value accent"><span id="models-present">0 GB</span></div>
+              <div class="ov-sub">缺失 <b id="models-missing-count">0</b> 个核心文件 · 多镜像自动切换</div>
+            </div>
+            <div class="card overview-card">
+              <div class="ov-label">下载并发</div>
+              <div class="ov-value"><span id="conns-display">16</span><span class="ov-unit">线程</span></div>
+              <div class="ov-sub">自动切换下载源 · 国内镜像优先</div>
+            </div>
+          </div>
+
+          <div class="download-panel card" id="download-panel" hidden>
+            <div class="dl-head">
+              <div>
+                <div class="dl-title"><span class="spinner" id="dl-spinner"></span><span id="dl-title-text">正在下载</span></div>
+                <div class="dl-stats" id="dl-stats">--</div>
+              </div>
+              <button class="ghost-btn danger" id="btn-cancel-download" type="button">
+                <span class="ico" data-icon="x"></span>取消下载
+              </button>
+            </div>
+            <div class="progress"><div class="progress-fill" id="dl-overall-bar"></div></div>
+            <div class="dl-files" id="dl-files"></div>
+          </div>
+
+          <div class="section-head">
+            <h2>核心模型 <em>必需 · 约 48 GB</em></h2>
+            <div class="section-actions">
+              <button class="ghost-btn" id="btn-open-quantize" type="button">
+                <span class="ico" data-icon="cpu"></span>量化转换
+              </button>
+              <button class="ghost-btn" id="btn-models-refresh" type="button">
+                <span class="ico" data-icon="refresh"></span>重新扫描
+              </button>
+              <button class="primary-btn" id="btn-download-missing" type="button">
+                <span class="ico" data-icon="download"></span>下载全部缺失
+              </button>
+            </div>
+          </div>
+          <div class="models-list" id="models-list"></div>
+
+          <div class="section-head optional-head">
+            <h2>可选模型 <em>按需 · 特定功能</em></h2>
+            <button class="ghost-btn" id="btn-toggle-optional" type="button">展开</button>
+          </div>
+          <div class="models-list" id="optional-models-list" hidden></div>
+        </section>
+
+        <!-- ================= RUNTIME ================= -->
+        <section class="page" id="page-runtime">
+          <section class="card runtime-env">
+            <div class="card-head">
+              <div class="card-title"><span class="title-icon"><span class="ico" data-icon="cpu"></span></span>本地引擎</div>
+              <span class="hint">官方 tela · 自动探测安装位置</span>
+            </div>
+            <div class="field-block">
+              <div class="field-label">tela.exe 路径<span class="field-note" id="tela-detect-note">留空自动探测</span></div>
+              <div class="path-picker">
+                <input id="set-tela-exe" type="text" placeholder="自动探测：%LOCALAPPDATA%\tela\bin\tela.exe 或 PATH">
+                <button class="ghost-btn" id="btn-browse-tela" type="button">选择 tela.exe</button>
+              </div>
+              <div class="candidate-row" id="candidate-row"></div>
+            </div>
+            <div class="tela-missing-banner" id="tela-missing-banner" hidden>
+              <div class="tmb-left">
+                <span class="ico" data-icon="alert"></span>
+                <div><b>未找到 tela.exe</b><span>在上方指定已安装的 tela.exe，或一键下载官方 Windows 版（下载前先检测显卡与驱动兼容性）。</span>
+                  <div class="tmb-target">安装到：<code id="tela-install-target">%LOCALAPPDATA%\tela</code><button class="link-btn" id="btn-change-install-dir" type="button">更改路径</button></div>
+                  <div class="tmb-compat" id="tela-compat-note" hidden></div>
+                </div>
+              </div>
+              <div class="tmb-actions">
+                <button class="primary-btn" id="btn-download-tela" type="button"><span class="ico" data-icon="download"></span>下载 tela</button>
+              </div>
+            </div>
+            <div class="tela-install-panel" id="tela-install-panel" hidden>
+              <div class="tip-head"><span id="tela-install-title">正在下载 tela…</span><span id="tela-install-pct">0%</span></div>
+              <div class="progress slim" style="margin-top:0"><div class="progress-fill" id="tela-install-bar"></div></div>
+              <div class="tip-text" id="tela-install-text"></div>
+            </div>
+            <div class="path-table" id="path-table"></div>
+            <div class="env-actions">
+              <button class="primary-btn" id="btn-save-paths" type="button"><span class="ico" data-icon="check"></span>保存目录设置</button>
+              <span class="hint" id="paths-pending-hint">目录变更后点击保存生效</span>
+            </div>
+            <div class="install-hint">
+              <div class="install-hint-title"><span class="ico" data-icon="terminal"></span>还没有安装 tela？</div>
+              <code id="install-cmd">irm https://raw.githubusercontent.com/sfumato-ai/tela/main/install.ps1 | iex</code>
+              <button class="mini-btn" id="btn-copy-install" type="button">复制命令</button>
+            </div>
+            <p class="hint" style="margin-top:12px;line-height:1.7">默认目录：模型 <code>~/.tela/models</code> · 输出 <code>~/tela-output</code> · 缓存 <code>~/.cache/tela</code>；也会自动读取 <code>~/ComfyUI/models</code> 与 <code>~/Documents/ComfyUI/models</code> 里的模型（只读，不会修改）。</p>
+          </section>
+
+          <section class="card runtime-side">
+            <div class="card-head">
+              <div class="card-title"><span class="title-icon"><span class="ico" data-icon="activity"></span></span>环境诊断</div>
+              <button class="mini-btn" id="btn-doctor-refresh" type="button">重新检测</button>
+            </div>
+            <div class="doctor-grid" id="doctor-grid">
+              <div class="hint">点击「重新检测」检测显卡、CUDA、视频组件与模型目录</div>
+            </div>
+          </section>
+
+          <div class="card runtime-profiles">
+            <div class="card-head">
+              <div class="card-title"><span class="title-icon"><span class="ico" data-icon="cpu"></span></span>加速方案服务</div>
+              <span class="hint">同时只运行一个方案 · 切换约 50 秒</span>
+            </div>
+            <div class="runtime-list" id="runtime-list"></div>
+          </div>
+        </section>
+
+        <!-- ================= LOGS ================= -->
+        <section class="page" id="page-logs">
+          <div class="card log-card log-page-card">
+            <div class="card-head">
+              <div class="card-title"><span class="title-icon"><span class="ico" data-icon="terminal"></span></span>运行日志<span class="title-hint">按加速方案分别记录</span></div>
+              <div class="log-controls">
+                <select id="log-profile"></select>
+                <label class="check"><input type="checkbox" id="log-autoscroll" checked><span>自动滚动</span></label>
+                <label class="check"><input type="checkbox" id="log-follow" checked><span>实时跟随</span></label>
+              </div>
+            </div>
+            <pre class="log-view" id="log-view">选择加速方案查看运行日志</pre>
+          </div>
+        </section>
+
+        <!-- ================= SETTINGS ================= -->
+        <section class="page" id="page-settings">
+          <div class="settings-wrap">
+            <div class="settings-grid">
+              <section class="card settings-card">
+                <div class="card-head">
+                  <div class="card-title"><span class="title-icon"><span class="ico" data-icon="sliders"></span></span>运行参数</div>
+                  <span class="hint">本地服务端口与下载并发</span>
+                </div>
+                <div class="two-col">
+                  <label class="input-wrap"><span>服务端口起始</span><input id="set-port" type="number" min="1024" max="60000" value="18760"></label>
+                  <label class="input-wrap"><span>下载连接数（1–64）</span><input id="set-conns" type="number" min="1" max="64" value="16"></label>
+                </div>
+                <label class="input-wrap gpu-pick"><span>运行显卡（多显卡时可选）</span>
+                  <select id="set-gpu-device">
+                    <option value="0">自动（默认显卡）</option>
+                  </select>
+                </label>
+                <div class="settings-note">
+                  <span class="ico" data-icon="info"></span>
+                  <p>各加速方案从该端口起依次分配，端口冲突时请调整。多显卡机器可选择用于生成的显卡（保存后按新显卡重新加载引擎）；引擎路径与模型、输出、缓存目录在「运行中心」设置。</p>
+                </div>
+              </section>
+
+              <section class="card settings-card">
+                <div class="card-head">
+                  <div class="card-title"><span class="title-icon"><span class="ico" data-icon="sparkles"></span></span>界面外观</div>
+                  <span class="hint">即时预览 · 保存后记忆</span>
+                </div>
+                <div class="field-block compact">
+                  <div class="field-label">界面强调色</div>
+                  <div class="accent-row" id="accent-row">
+                    <button class="accent-swatch" data-accent="cyan" type="button" style="--sw:#5ef2ff;--sw2:#7c8cff"><span class="sw-dot"></span>极光青</button>
+                    <button class="accent-swatch" data-accent="violet" type="button" style="--sw:#b18cff;--sw2:#ff6ad5"><span class="sw-dot"></span>星云紫</button>
+                    <button class="accent-swatch" data-accent="amber" type="button" style="--sw:#ffc46b;--sw2:#ff8a4c"><span class="sw-dot"></span>熔金橙</button>
+                    <button class="accent-swatch" data-accent="rose" type="button" style="--sw:#ff7ab8;--sw2:#b18cff"><span class="sw-dot"></span>霓虹粉</button>
+                  </div>
+                </div>
+                <div class="switch-list">
+                  <div class="switch-row">
+                    <div><b>背景氛围光效</b><span>极光光斑与网格动效</span></div>
+                    <button class="switch" id="set-bgfx" data-on="true" type="button"><span></span></button>
+                  </div>
+                  <div class="switch-row">
+                    <div><b>减少动态效果</b><span>降低动画幅度，适合低功耗设备</span></div>
+                    <button class="switch" id="set-motion" data-on="false" type="button"><span></span></button>
+                  </div>
+                  <div class="switch-row">
+                    <div><b>完成后提示音</b><span>生成完成或失败时播放提示音（切到后台也能听见）</span></div>
+                    <button class="switch" id="set-sound" data-on="true" type="button"><span></span></button>
+                  </div>
+                </div>
+              </section>
+
+              <section class="card settings-card settings-wide">
+                <div class="card-head">
+                  <div class="card-title"><span class="title-icon"><span class="ico" data-icon="cpu"></span></span>低显存适配</div>
+                  <span class="hint">仅引擎启动时生效 · 保存后按新预算重新加载</span>
+                </div>
+                <div class="settings-row3">
+                  <label class="input-wrap"><span>显存预算</span>
+                    <select id="set-vram-budget">
+                      <option value="">自动（默认）</option>
+                      <option value="3gb">3 GB · 极限流式</option>
+                      <option value="4gb">4 GB</option>
+                      <option value="6gb">6 GB</option>
+                      <option value="7gb">7 GB</option>
+                      <option value="8gb">8 GB</option>
+                      <option value="9gb">9 GB</option>
+                      <option value="12gb">12 GB</option>
+                      <option value="16gb">16 GB</option>
+                      <option value="24gb">24 GB</option>
+                    </select>
+                  </label>
+                  <label class="input-wrap"><span>内存预算</span>
+                    <select id="set-ram-budget">
+                      <option value="">自动（默认）</option>
+                      <option value="4gb">4 GB</option>
+                      <option value="6gb">6 GB</option>
+                      <option value="8gb">8 GB</option>
+                      <option value="12gb">12 GB</option>
+                      <option value="16gb">16 GB</option>
+                      <option value="24gb">24 GB</option>
+                      <option value="32gb">32 GB</option>
+                    </select>
+                  </label>
+                  <label class="input-wrap"><span>溢写目录（可选）</span><input id="set-spill-dir" type="text" placeholder="留空 = 自动（使用缓存目录）"></label>
+                </div>
+                <div class="settings-note">
+                  <span class="ico" data-icon="info"></span>
+                  <p>显存不足时自动启用流式加载与溢写：选择 3–6 GB 适合小显存或与其它程序共用显卡，7 / 9 GB 适合 8 GB / 10 GB 级显卡。选定预算后会自动开启分块计算，12 GB 及以下同时关闭预加载编解码器以留出显存；保存后当前引擎会停止，下次「开始生成」按新预算启动。</p>
+                </div>
+              </section>
+            </div>
+
+            <div class="settings-footer">
+              <div class="settings-footer-note">
+                <span class="ico" data-icon="info"></span>
+                <span>仅保存界面与运行偏好；引擎路径与目录在「运行中心」。</span>
+              </div>
+              <div class="settings-footer-actions">
+                <button class="ghost-btn" id="btn-reload-settings" type="button">还原</button>
+                <button class="primary-btn" id="btn-save-settings" type="button">
+                  <span class="ico" data-icon="check"></span>保存并应用
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+      <div class="render-dock" id="render-dock">
+        <div class="dock-summary">
+          <div class="estimate-main"><span class="est-label">预计耗时</span><span class="est-val" id="estimate-val">~52s</span></div>
+          <div class="estimate-sub" id="estimate-sub">本地引擎 · 8 步 · 736×1024 · 73 帧</div>
+        </div>
+        <button class="generate-btn" id="btn-generate" type="button">
+          <span class="gen-sheen"></span>
+          <span class="gen-icon"><span class="ico" data-icon="sparkles"></span></span>
+          <span class="gen-text">
+            <b id="gen-title">开始生成</b>
+            <small id="gen-sub">LightX2V 8 步 Turbo · 8 步</small>
+          </span>
+          <span class="gen-arrow"><span class="ico" data-icon="arrow-right"></span></span>
+        </button>
+      </div>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="about-modal" hidden>
+    <div class="modal about-modal" role="dialog" aria-modal="true" aria-labelledby="about-title">
+      <div class="modal-head">
+        <div class="card-title"><span class="title-icon"><span class="ico" data-icon="info"></span></span><span id="about-title">关于 TELA Studio</span></div>
+        <button class="icon-btn small" id="btn-about-close" data-icon="x" type="button" title="关闭"></button>
+      </div>
+      <p class="about-desc">基于 <b>sfumato-ai/tela</b> 官方引擎打造的本地视频工作台。原生桌面应用，无需 Python 等额外运行环境；直接使用本地引擎与标准模型目录，下载、任务调度与归档全部在本地完成。</p>
+      <div class="about-grid">
+        <div><span>引擎</span><b>tela 本地引擎</b></div>
+        <div><span>模型</span><b>MiniMax-H3</b></div>
+        <div><span>应用版本</span><b id="about-version">1.0.0</b></div>
+        <div><span>许可</span><b>BUSL-1.1</b></div>
+      </div>
+      <div class="modal-actions"><button class="primary-btn" id="btn-about-ok" type="button">知道了</button></div>
+    </div>
+  </div>
+
+  <div class="cinema-overlay" id="cinema-overlay" hidden>
+          <section class="card theater-card" id="theater">
+            <div class="theater-head">
+              <div class="card-title">
+                <span class="title-icon"><span class="ico" data-icon="clapper"></span></span>
+                放映厅
+                <span class="theater-sub" id="theater-sub">生成结果将在此处首映</span>
+              </div>
+              <div class="theater-badges">
+                <span class="status-pill" id="job-status-pill" data-state="idle">空闲</span>
+                <button class="ghost-btn" id="btn-open-outputs" type="button">
+                  <span class="ico" data-icon="folder"></span>归档目录
+                </button>
+                <button class="icon-btn small" id="btn-cinema-close" data-icon="x" type="button" title="关闭放映厅"></button>
+              </div>
+            </div>
+
+            <div class="theater-state" id="theater-idle">
+              <div class="empty-stage">
+                <div class="empty-reel">
+                  <span class="reel-ring r1"></span>
+                  <span class="reel-ring r2"></span>
+                  <span class="reel-core"><span class="ico" data-icon="film"></span></span>
+                </div>
+                <div class="empty-title">尚未开始渲染</div>
+                <div class="empty-desc">载入一个示例，或上传素材并写下你的导演提示词</div>
+                <div class="empty-actions" id="empty-example-chips"></div>
+              </div>
+            </div>
+
+            <div class="theater-state" id="theater-running" hidden>
+              <div class="run-stage">
+                <div class="ring-wrap">
+                  <svg class="ring" viewBox="0 0 200 200">
+                    <defs>
+                      <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" style="stop-color: var(--accent)"/>
+                        <stop offset="55%" style="stop-color: var(--accent-2)"/>
+                        <stop offset="100%" style="stop-color: var(--accent-3)"/>
+                      </linearGradient>
+                    </defs>
+                    <circle class="ring-bg" cx="100" cy="100" r="86"/>
+                    <circle class="ring-fg" id="ring-fg" cx="100" cy="100" r="86"/>
+                  </svg>
+                  <div class="ring-center">
+                    <div class="ring-pct"><span id="run-pct">0</span><small>%</small></div>
+                    <div class="ring-phase" id="run-phase">准备中</div>
+                  </div>
+                </div>
+                <div class="run-info">
+                  <div class="run-title" id="run-title">正在准备引擎…</div>
+                  <div class="run-sub" id="run-sub">首次加载模型约需 20–60 秒</div>
+                  <div class="pipeline" id="pipeline">
+                    <div class="pipe-step" data-step="load"><span class="pipe-dot"></span><span>加载模型</span></div>
+                    <span class="pipe-line"></span>
+                    <div class="pipe-step" data-step="encode"><span class="pipe-dot"></span><span>理解提示词</span></div>
+                    <span class="pipe-line"></span>
+                    <div class="pipe-step" data-step="sample"><span class="pipe-dot"></span><span>生成画面</span></div>
+                    <span class="pipe-line"></span>
+                    <div class="pipe-step" data-step="decode"><span class="pipe-dot"></span><span>解码画面</span></div>
+                    <span class="pipe-line"></span>
+                    <div class="pipe-step" data-step="mux"><span class="pipe-dot"></span><span>封装成片</span></div>
+                  </div>
+                  <div class="run-meta">
+                    <div class="run-meta-item"><span>已用</span><b id="run-elapsed">0.0s</b></div>
+                    <div class="run-meta-item"><span>预计剩余</span><b id="run-eta">--</b></div>
+                    <div class="run-meta-item"><span>方案</span><b id="run-profile">--</b></div>
+                    <div class="run-meta-item"><span>步数</span><b id="run-steps">--</b></div>
+                  </div>
+                  <div class="run-actions">
+                    <button class="ghost-btn danger" id="btn-cancel-job" type="button">
+                      <span class="ico" data-icon="stop"></span>中止任务
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="theater-state" id="theater-error" hidden>
+              <div class="error-stage">
+                <div class="error-icon"><span class="ico" data-icon="alert"></span></div>
+                <div class="error-text">
+                  <div class="error-title">渲染未完成</div>
+                  <div class="error-msg" id="error-msg"></div>
+                </div>
+                <button class="ghost-btn" id="btn-error-retry" type="button">重试</button>
+              </div>
+            </div>
+
+            <div class="theater-state" id="theater-done" hidden>
+              <div class="done-layout">
+                <div class="player-shell" id="player-shell">
+                  <video id="result-video" controls playsinline preload="metadata"></video>
+                  <div class="player-glow"></div>
+                </div>
+                <div class="done-side">
+                  <div class="done-title-row">
+                    <h3 id="result-title">未命名片段</h3>
+                    <span class="mode-badge" id="result-mode">图生视频</span>
+                  </div>
+                  <p class="result-prompt" id="result-prompt"></p>
+                  <div class="metrics-grid" id="result-metrics"></div>
+                  <div class="done-actions">
+                    <button class="primary-btn" id="btn-export" type="button">
+                      <span class="ico" data-icon="download"></span>导出 MP4
+                    </button>
+                    <button class="ghost-btn" id="btn-reveal-output" type="button">
+                      <span class="ico" data-icon="folder"></span>打开位置
+                    </button>
+                    <button class="ghost-btn" id="btn-upscale" type="button">
+                      <span class="ico" data-icon="zap"></span>放大 2×
+                    </button>
+                    <button class="ghost-btn" id="btn-regen" type="button">
+                      <span class="ico" data-icon="refresh"></span>同参数再生成
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </section>
+  </div>
+
+  <div class="modal-backdrop" id="refmod-modal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="refmod-modal-title">
+      <div class="modal-head">
+        <div class="card-title"><span class="title-icon"><span class="ico" data-icon="sparkles"></span></span><span id="refmod-modal-title">新建参考预设</span></div>
+        <button class="icon-btn small" id="btn-refmod-close" data-icon="x" type="button" title="关闭"></button>
+      </div>
+      <p class="modal-desc">把参考图提前处理成可复用的参考预设，保存到模型目录的 refmods 文件夹；以后生成时可直接勾选，省去重复处理。</p>
+      <div class="two-col">
+        <label class="input-wrap"><span>名称（字母 / 数字 / _ / -）</span><input id="refmod-name" type="text" maxlength="48" placeholder="例如 dama_character"></label>
+        <label class="input-wrap"><span>概念类型</span>
+          <select id="refmod-concept">
+            <option value="character">人物</option>
+            <option value="object">道具</option>
+            <option value="style">风格</option>
+            <option value="scene">场景</option>
+          </select>
+        </label>
+        <label class="input-wrap"><span>保留度</span>
+          <select id="refmod-retention">
+            <option value="fully_preserved">完全保留</option>
+            <option value="partially_preserved">部分保留</option>
+            <option value="attribute_transfer">属性迁移</option>
+            <option value="weak_reference">弱参考</option>
+          </select>
+        </label>
+        <label class="input-wrap"><span>参考图片</span>
+          <div class="seed-row">
+            <input id="refmod-image" type="text" readonly placeholder="点击右侧选择图片">
+            <button class="ghost-btn" id="btn-refmod-pick" type="button" style="height:34px;flex:none">选择</button>
+          </div>
+        </label>
+      </div>
+      <label class="input-wrap" style="margin-top:12px"><span>描述（可选）</span><input id="refmod-desc" type="text" placeholder="例如 Young woman with dark brown hair"></label>
+      <div class="settings-note" style="margin-top:12px">
+        <span class="ico" data-icon="info"></span>
+        <p>创建时会加载提示词与画面解码组件，约需 1–3 分钟；运行期间请保持窗口开启。</p>
+      </div>
+      <div class="modal-actions">
+        <button class="ghost-btn" id="btn-refmod-cancel" type="button">取消</button>
+        <button class="primary-btn" id="btn-refmod-start" type="button"><span class="ico" data-icon="sparkles"></span>开始创建</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="upscale-modal" hidden>
+    <div class="modal" role="dialog" aria-modal="true">
+      <div class="modal-head">
+        <div class="card-title"><span class="title-icon"><span class="ico" data-icon="zap"></span></span><span>放大 2×</span></div>
+        <button class="icon-btn small" id="btn-upscale-close" data-icon="x" type="button" title="关闭"></button>
+      </div>
+      <p class="modal-desc">把当前成片放大 2 倍，结果保存到输出目录。</p>
+      <div class="field-block">
+        <div class="field-label">放大模式<span class="field-note">首次使用会自动准备所需模型</span></div>
+        <div class="segmented" id="upscale-engine">
+          <button data-engine="relayvsr" class="active" type="button">快速</button>
+          <button data-engine="seedvr2" type="button">高画质</button>
+        </div>
+      </div>
+      <div class="settings-note"><span class="ico" data-icon="info"></span><p id="upscale-src">当前成片：--</p></div>
+      <div class="modal-actions">
+        <button class="ghost-btn" id="btn-upscale-cancel" type="button">取消</button>
+        <button class="primary-btn" id="btn-upscale-start" type="button"><span class="ico" data-icon="zap"></span>开始放大</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="quantize-modal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="quantize-modal-title">
+      <div class="modal-head">
+        <div class="card-title"><span class="title-icon"><span class="ico" data-icon="cpu"></span></span><span id="quantize-modal-title">模型量化转换</span></div>
+        <button class="icon-btn small" id="btn-quantize-close" data-icon="x" type="button" title="关闭"></button>
+      </div>
+      <p class="modal-desc">把已有的 INT8 模型转换为更省显存的 4 位模型，保存到模型目录的 diffusion_models 文件夹；转换完成后即可在方案中使用。</p>
+      <div class="two-col">
+        <label class="input-wrap"><span>源模型</span><select id="quant-input"></select></label>
+        <label class="input-wrap"><span>输出格式</span>
+          <div class="segmented" id="quant-format">
+            <button data-format="int4" class="active" type="button">INT4 · 通用</button>
+            <button data-format="nvfp4" type="button">NVFP4 · Blackwell</button>
+          </div>
+        </label>
+        <label class="input-wrap"><span>同时合并 LoRA（可选）</span><select id="quant-lora"></select></label>
+        <label class="input-wrap"><span>输出文件名</span><input id="quant-out-name" type="text" placeholder="自动生成（如 xxx-int4.safetensors）"></label>
+      </div>
+      <div class="settings-note" style="margin-top:12px">
+        <span class="ico" data-icon="info"></span>
+        <p id="quant-note">量化约需 30 秒–数分钟，期间会占用显卡，请保持窗口开启；完成后自动出现在模型列表。INT4 适用于全部显卡，NVFP4 仅支持 Blackwell 显卡。</p>
+      </div>
+      <div class="modal-actions">
+        <button class="ghost-btn" id="btn-quantize-cancel" type="button">取消</button>
+        <button class="primary-btn" id="btn-quantize-start" type="button"><span class="ico" data-icon="cpu"></span><span id="quant-start-label">开始量化</span></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-stack" id="toast-stack"></div>
+  <div class="drag-overlay" id="drag-overlay" hidden>
+    <div class="drag-box">
+      <div class="drag-icon"><span class="ico" data-icon="upload"></span></div>
+      <div class="drag-title">释放以添加素材</div>
+      <div class="drag-sub">图生视频：图片自动填入首帧 / 尾帧 · 参考生视频：按类型编号追加</div>
+    </div>
+  </div>
+  <input type="file" id="fallback-file" hidden multiple>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

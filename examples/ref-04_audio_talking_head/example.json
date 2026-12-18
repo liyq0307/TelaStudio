@@ -1,0 +1,24 @@
+{
+  "id": "ref-04_audio_talking_head",
+  "mode": "ref",
+  "title": "音频驱动口播 · 一张图 + 一段人声（Audio 参考）",
+  "size": "736x1024",
+  "frames": 107,
+  "seed": 42,
+  "audio": "generate",
+  "guide_megapixels": "",
+  "files": {
+    "refs": [
+      {
+        "file": "giulia-face.png",
+        "kind": "image"
+      },
+      {
+        "file": "voice_cara.wav",
+        "kind": "audio"
+      }
+    ]
+  },
+  "prompt_file": "prompt.txt",
+  "note": "<Picture 1> 决定脸，<Audio 1> 决定音色与语言（4.45 s 英文女声）。用来检验音色绑定与口型同步；换一段 wav 就能换成你自己的配音。"
+}

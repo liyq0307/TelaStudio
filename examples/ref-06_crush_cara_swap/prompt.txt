@@ -1,0 +1,23 @@
+subject_definitions:
+<Subject 1> is the young woman in <Picture 1>: her exact face, dark eyes, eyebrows, nose, lips, skin tone and shoulder-length dark hair.
+<Subject 2> is the performer in <Video 1>: her body motion, head turns, expression timing, mouth movement, lip-sync, gaze, position and scale in the frame.
+<Subject 3> is the scene of <Video 1>: a bright room with a plain white wall, a close selfie.
+
+summary:
+[video editing + audio reuse] The target video is an edited version of <Video 1>. <Subject 1> from <Picture 1> replaces only the face and hair of the performer in <Video 1>, keeping the performer's clothing, body, performance and the original sound.
+
+retention_analysis:
+<Video 1> (shot length and original sound): partially_preserved - the shot length and the original sound remain; the original performer's face and hair are not kept.
+<Subject 2> (throughout [Shot 1]): motion_preserved - head movement, expression timing, mouth movement, lip-sync, gaze, position and scale remain.
+<Subject 3> (throughout [Shot 1]): fully_preserved - the same bright room, plain white wall, soft daylight and camera path as <Video 1>.
+<Subject 1> (throughout [Shot 1]): fully_preserved - her exact face, dark eyes, skin tone and shoulder-length dark hair come cleanly from <Picture 1>.
+Clothing and body: fully_preserved from <Video 1> - only the face and hair are swapped.
+
+detailed_description:
+Realistic phone footage in a bright room in soft daylight, filmed as a selfie at arm's length; her hands stay out of view. [Shot 1] The performer in <Video 1> performs every motion and expression of <Subject 2>, frame by frame, while her face and hair are replaced by <Subject 1> from <Picture 1>. She is framed close from straight ahead, from the top of her head to her chest, wearing the same outfit as in <Video 1>. She keeps her front to the camera and never turns. She lip-syncs the vocals in the original sound of <Video 1>; the soundtrack itself is unchanged. The camera matches the framing and speed of <Video 1>: very close to her face at the start, a small pull-back, then a gentle handheld drift and roll. Her replaced face is sharp, natural and fully visible in every frame, lit by the same soft daylight as the room, with real skin texture and a seamless hairline. Identity stays stable with no face drift. One continuous shot with no cuts.
+
+overall_soundscape:
+The original sound of <Video 1>: a pop song with a woman's singing voice.
+
+non_diegetic_music:
+N/A

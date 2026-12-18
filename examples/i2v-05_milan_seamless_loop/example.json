@@ -1,0 +1,16 @@
+{
+  "id": "i2v-05_milan_seamless_loop",
+  "mode": "i2v",
+  "title": "米兰咖啡馆 · 无缝循环（首帧=尾帧 · 小竖屏 576×1024）",
+  "size": "576x1024",
+  "frames": 107,
+  "seed": 42,
+  "audio": "generate",
+  "guide_megapixels": "",
+  "files": {
+    "first_frame": "dama_4mp_milan_cafe.png",
+    "last_frame": "dama_4mp_milan_cafe.png"
+  },
+  "prompt_file": "prompt.txt",
+  "note": "首尾同图做无缝循环，换成 576×1024 小竖屏 + 4.46 s（107 帧）。素材复用 i2v-01，封面截帧复用来源示例，未重新跑片。"
+}

@@ -1,0 +1,20 @@
+{
+  "profile": "ref_pika6",
+  "label": "Pika Flex 6 步 (LCM)",
+  "lora": "pika_h3_flex_ref2va_v1_bf16.safetensors",
+  "sampler": "lcm",
+  "steps": 6,
+  "shift": [
+    12,
+    3
+  ],
+  "cfg": 1.0,
+  "size": "736x1312",
+  "frames": 73,
+  "seed": 1489,
+  "wall_s": 95.7,
+  "dit_s": 82.1,
+  "decode_s": 10.1,
+  "file": "output__ref_pika6.mp4",
+  "generated_at": "2026-12-10 14:24:43"
+}

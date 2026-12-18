@@ -1,0 +1,15 @@
+{
+  "id": "i2v-01_milan_cafe",
+  "mode": "i2v",
+  "title": "米兰咖啡馆 · 咖啡杯轻抿（首帧生视频）",
+  "size": "736x1024",
+  "frames": 73,
+  "seed": 42,
+  "audio": "generate",
+  "guide_megapixels": "",
+  "files": {
+    "first_frame": "dama_4mp_milan_cafe.png"
+  },
+  "prompt_file": "prompt.txt",
+  "note": "4 MP 静帧 → 生活化手持镜头；首帧与输入图逐像素对齐。画面自带文艺复兴人物与白鼬，适合检验身份与道具一致性。"
+}

@@ -1,0 +1,23 @@
+subject_definitions:
+<Subject 1> is the woman in <Video 1>: her face, long dark brown hair, black t-shirt, her head motion, expression timing, mouth movement and gaze.
+<Subject 2> is the woman in <Video 2>: her face, sleek dark chestnut hair with a thin black headband, crimson velvet bodice and slate-blue silk sleeves, her head turns, hand gestures and speech timing.
+<Audio 1> is the voice of <Subject 1> taken from <Video 1>.
+<Audio 2> is the voice of <Subject 2> taken from <Video 2>.
+
+summary:
+[multi-reference fusion + audio generation] A single 16:9 cafe table conversation that puts <Subject 1> and <Subject 2> in the same room, side by side, each keeping her own face, wardrobe, voice and way of speaking.
+
+retention_analysis:
+<Subject 1> (throughout [Shot 1]): identity, hair and black t-shirt fully_preserved from <Video 1>.
+<Subject 2> (throughout [Shot 1]): identity, chestnut hair with black headband, crimson velvet bodice and silk sleeves fully_preserved from <Video 2>.
+<Audio 1>, <Audio 2>: speaker timbre and language fully_preserved.
+Scene: a warm modern cafe interior, newly composed for the joint shot.
+
+detailed_description:
+[Shot 1] Handheld 35mm horizontal video at a small warm cafe table in the late afternoon, two women seated across from each other at a 3/4 angle. On the picture left, <Subject 1> in her black t-shirt leans forward on her elbows, looks at her companion and speaks first, her voice coming from <Audio 1>, then smiles and sits back. On the picture right, <Subject 2> in her crimson velvet bodice and slate-blue silk sleeves listens, laughs softly, lifts a small white espresso cup, answers with her own voice from <Audio 2>, and turns her head toward <Subject 1>. Their eye contact, blinks and hand gestures stay natural and in sync with their speech; window light rakes across the marble tabletop, coffee steam drifting between them. Shallow depth of field on the background brasserie, real skin texture and cloth folds, natural colour grade, one continuous shot with no cuts.
+
+overall_soundscape:
+Warm cafe room tone with low conversation, cups on saucers and a light background jazz record, plus the two voices bound to <Audio 1> and <Audio 2>.
+
+non_diegetic_music:
+N/A

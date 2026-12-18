@@ -1,0 +1,46 @@
+[package]
+name = "tela-studio"
+version = "1.0.0"
+description = "TELA Studio — MiniMax-H3 local video workstation"
+authors = ["TelaStudio"]
+edition = "2021"
+rust-version = "1.77"
+
+[lib]
+name = "tela_studio_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[[bin]]
+name = "tela-studio"
+path = "src/main.rs"
+
+[[bin]]
+name = "mock-tela"
+path = "src/bin/mock_tela.rs"
+required-features = ["mock"]
+
+[features]
+default = []
+mock = []
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["protocol-asset"] }
+tauri-plugin-dialog = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "process", "sync", "time", "fs", "io-util"] }
+reqwest = { version = "0.12", features = ["json", "multipart", "stream"] }
+futures-util = "0.3"
+chrono = { version = "0.4", features = ["serde"] }
+anyhow = "1"
+sha2 = "0.10"
+zip = { version = "2", default-features = false, features = ["deflate"] }
+
+[profile.release]
+opt-level = "s"
+lto = "thin"
+codegen-units = 4
+strip = true

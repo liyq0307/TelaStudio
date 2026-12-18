@@ -1,0 +1,16 @@
+{
+  "id": "i2v-06_milan_to_tokyo",
+  "mode": "i2v",
+  "title": "跨场景首尾帧 · 米兰咖啡馆 → 东京霓虹（141 帧 · 5.9 s）",
+  "size": "736x1312",
+  "frames": 141,
+  "seed": 777,
+  "audio": "generate",
+  "guide_megapixels": "",
+  "files": {
+    "first_frame": "dama_4mp_milan_cafe.png",
+    "last_frame": "dama_4mp_tokyo_neon.png"
+  },
+  "prompt_file": "prompt.txt",
+  "note": "首帧取自 i2v-01（米兰咖啡馆）、尾帧取自 i2v-04（东京霓虹），同一人物跨场景 + 昼夜/地点转换；测试长时长（141 帧）首尾帧锁定。封面截帧复用 i2v-04 预览，未重新跑片。"
+}

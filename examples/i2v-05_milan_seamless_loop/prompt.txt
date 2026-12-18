@@ -1,0 +1,17 @@
+subject_definitions:
+<Subject 1>: The exact young Renaissance Italian noblewoman seated at the sunlit Milanese Carrara marble cafe table from <Picture 1>, wearing her deep crimson velvet bodice with slate-blue silk sleeves, black beaded necklace and thin black forehead headband, with a small white ermine beside her on the marble tabletop.
+
+summary:
+[image-to-video + audio generation] Seamless 4-second handheld smartphone loop that opens and closes on exactly <Picture 1>, with natural ambient cafe audio.
+
+retention_analysis:
+<Picture 1> (first frame and final frame): fully_preserved - identical pose, framing, wardrobe, espresso cup, ermine, marble table and golden-hour light at both ends of the shot.
+
+detailed_description:
+[Shot 1] Natural handheld vertical smartphone video, 24mm lens, starting exactly on <Picture 1> at the sunlit Milanese marble cafe table during golden hour. <Subject 1> breathes softly while holding her white porcelain espresso cup; she slowly lifts the cup a few centimetres, takes a gentle sip, lowers it back to the saucer with a quiet serene blink toward the lens, and returns smoothly to the exact starting pose of <Picture 1>. The small white ermine beside her twitches its ears, turns its head toward the cup and settles back exactly as in the first frame. Warm late-afternoon sun shimmers across the marble and velvet; dust motes drift in the light; background passersby blur softly past the arcade. The motion eases to a complete stop on the identical framing and pose of <Picture 1>, making the clip loop seamlessly. Subtle handheld micro-movement that returns to its start, crisp skin pores, one continuous shot with no cuts.
+
+overall_soundscape:
+Warm Milanese sidewalk cafe ambience: a soft porcelain cup clink, distant Italian conversation and footsteps, a gentle late-afternoon breeze.
+
+non_diegetic_music:
+N/A

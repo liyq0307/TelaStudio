@@ -1,0 +1,24 @@
+{
+  "id": "ref-06_crush_cara_swap",
+  "mode": "ref",
+  "title": "角色换人 · 自拍女生唱 crush（只换脸不换衣 · 图 + 视频）",
+  "size": "736x1312",
+  "frames": 73,
+  "seed": 2025,
+  "audio": "generate",
+  "guide_megapixels": "0.57",
+  "files": {
+    "refs": [
+      {
+        "file": "cara-face.png",
+        "kind": "image"
+      },
+      {
+        "file": "crush_input_v1.mp4",
+        "kind": "video"
+      }
+    ]
+  },
+  "prompt_file": "prompt.txt",
+  "note": "把 <Picture 1>（i2v-02 的自拍女生）的脸/发型换进 <Video 1>（ref-01 的表演视频），保留视频里的衣服、动作与机位；参考分辨率 0.57 MP（中）。封面截帧复用 ref-01 预览，未重新跑片。"
+}

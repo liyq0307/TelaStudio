@@ -1,0 +1,19 @@
+subject_definitions:
+<Subject 1>: The young woman from <Picture 1>, keeping her exact face, brown eyes, eyebrows, nose, lips, skin tone and shoulder-length dark hair.
+<Audio 1>: the speaking voice bound to <Subject 1>, taken from the reference track.
+
+summary:
+[talking head + audio generation] Casual handheld vertical front-facing iPhone video of <Subject 1> speaking straight to the camera in a bright room, lip-synced to <Audio 1>.
+
+retention_analysis:
+<Subject 1> (throughout [Shot 1]): face, identity, natural skin and hair fully_preserved from <Picture 1>.
+<Audio 1>: speaker timbre, accent and language fully_preserved.
+
+detailed_description:
+[Shot 1] Live-action, casual unedited vertical front-facing iPhone selfie video. <Subject 1> (S1) sits in a bright room with a plain warm-grey wall behind her, lit by soft window daylight from the picture left, matte low-contrast phone exposure, deep focus so the wall texture stays visible, slight natural handheld shake. She wears a simple olive knit top. She looks straight into the lens, lifts her chin slightly and speaks directly to the phone in the voice of <Audio 1>, her mouth, jaw and eyebrows moving in exact sync with the words, her head making small natural nods, one blink between phrases, and she finishes with a relaxed closed-mouth smile while still looking at the lens. The framing stays from the top of her head to her collarbone. Crisp skin pores, real eye highlights, natural colour grade, one continuous shot with no cuts.
+
+overall_soundscape:
+The speaking voice of <Audio 1> close to the phone mic, quiet room tone behind it.
+
+non_diegetic_music:
+N/A

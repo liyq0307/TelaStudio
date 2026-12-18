@@ -1,0 +1,24 @@
+{
+  "id": "ref-08_cara_prop_sunglasses",
+  "mode": "ref",
+  "title": "人物 + 道具 · 自拍女生戴上圆框墨镜（两张图参考 · 高参考分辨率）",
+  "size": "736x1024",
+  "frames": 73,
+  "seed": 777,
+  "audio": "generate",
+  "guide_megapixels": "0.92",
+  "files": {
+    "refs": [
+      {
+        "file": "cara-face.png",
+        "kind": "image"
+      },
+      {
+        "file": "prop_sunglasses_espresso.png",
+        "kind": "image"
+      }
+    ]
+  },
+  "prompt_file": "prompt.txt",
+  "note": "换成 <Picture 1> 自拍女生（取自 i2v-02）当人物、<Picture 2> 墨镜+咖啡杯（取自 ref-05）当道具，无运动引导的纯图参考；参考分辨率 0.92 MP（高）。封面截帧复用 ref-05 预览，未重新跑片。"
+}

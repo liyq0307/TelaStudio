@@ -1,0 +1,16 @@
+{
+  "id": "i2v-04_tokyo_neon_loop",
+  "mode": "i2v",
+  "title": "东京霓虹 · 无缝循环（首帧=尾帧）",
+  "size": "736x1024",
+  "frames": 73,
+  "seed": 1234,
+  "audio": "generate",
+  "guide_megapixels": "",
+  "files": {
+    "first_frame": "dama_4mp_tokyo_neon.png",
+    "last_frame": "dama_4mp_tokyo_neon.png"
+  },
+  "prompt_file": "prompt.txt",
+  "note": "把同一张图同时作为首帧和尾帧 → 引擎只编码一次，输出首尾像素闭合的循环片段，适合做动态壁纸/电商轮播。"
+}

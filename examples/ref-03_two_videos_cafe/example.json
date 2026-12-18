@@ -1,0 +1,24 @@
+{
+  "id": "ref-03_two_videos_cafe",
+  "mode": "ref",
+  "title": "双视频融合 · 两个角色同框对话（两条视频参考）",
+  "size": "1312x736",
+  "frames": 107,
+  "seed": 1489,
+  "audio": "generate",
+  "guide_megapixels": "0.23",
+  "files": {
+    "refs": [
+      {
+        "file": "cara_input_v1.mp4",
+        "kind": "video"
+      },
+      {
+        "file": "dama_espresso_input_v2.mp4",
+        "kind": "video"
+      }
+    ]
+  },
+  "prompt_file": "prompt.txt",
+  "note": "只有视频参考、没有人物图：<Video 1> 提供人物与表演，<Video 2> 提供另一个角色与场景/光线，两条音轨自动绑定为 <Audio 1..2>。参考分辨率 0.23 MP 最快。"
+}

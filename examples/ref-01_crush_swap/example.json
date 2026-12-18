@@ -1,0 +1,24 @@
+{
+  "id": "ref-01_crush_swap",
+  "mode": "ref",
+  "title": "角色换人 · 名画少女唱 crush（图 + 视频参考）",
+  "size": "736x1312",
+  "frames": 73,
+  "seed": 1489,
+  "audio": "generate",
+  "guide_megapixels": "0.92",
+  "files": {
+    "refs": [
+      {
+        "file": "dama_sheet_final.png",
+        "kind": "image"
+      },
+      {
+        "file": "crush_input_v1.mp4",
+        "kind": "video"
+      }
+    ]
+  },
+  "prompt_file": "prompt.txt",
+  "note": "官方 showcase 同款：<Picture 1> 人物三视图 + <Video 1> 表演/口型/机位。参考分辨率 0.92 MP 保身份，最慢也最像。"
+}

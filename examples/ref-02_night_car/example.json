@@ -1,0 +1,24 @@
+{
+  "id": "ref-02_night_car",
+  "mode": "ref",
+  "title": "夜车侧窗 · 只换脸不换衣（图 + 视频参考）",
+  "size": "1024x736",
+  "frames": 90,
+  "seed": 1489,
+  "audio": "generate",
+  "guide_megapixels": "0.92",
+  "files": {
+    "refs": [
+      {
+        "file": "dama_sheet_final.png",
+        "kind": "image"
+      },
+      {
+        "file": "night_car_input_v2.mp4",
+        "kind": "video"
+      }
+    ]
+  },
+  "prompt_file": "prompt.txt",
+  "note": "官方 showcase 同款：只迁移 <Picture 1> 的脸/发型/头带，保留 <Video 1> 的衣服、身体与夜景车流。"
+}

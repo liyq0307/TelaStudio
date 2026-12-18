@@ -1,0 +1,15 @@
+{
+  "id": "i2v-02_cara_whisper",
+  "mode": "i2v",
+  "title": "手机自拍耳语 · UGC 口播（首帧生视频 + 语音生成）",
+  "size": "736x1024",
+  "frames": 107,
+  "seed": 7,
+  "audio": "generate",
+  "guide_megapixels": "",
+  "files": {
+    "first_frame": "cara-face.png"
+  },
+  "prompt_file": "prompt.txt",
+  "note": "纯人脸首帧 + 强场景化提示词：模型会补出卧室环境、床上姿势与耳语口型。用来测试 UGC 自拍质感与同步语音。"
+}

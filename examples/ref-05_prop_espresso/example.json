@@ -1,0 +1,24 @@
+{
+  "id": "ref-05_prop_espresso",
+  "mode": "ref",
+  "title": "人物 + 道具 · 把墨镜端进咖啡馆（两张图参考）",
+  "size": "736x1024",
+  "frames": 73,
+  "seed": 2025,
+  "audio": "generate",
+  "guide_megapixels": "0.92",
+  "files": {
+    "refs": [
+      {
+        "file": "dama_sheet_final.png",
+        "kind": "image"
+      },
+      {
+        "file": "prop_sunglasses_espresso.png",
+        "kind": "image"
+      }
+    ]
+  },
+  "prompt_file": "prompt.txt",
+  "note": "<Picture 1> 管人物，<Picture 2> 管道具/材质。<Video 1> 为空 —— 纯图生视频的「参考生视频」用法（无运动引导，镜头由提示词决定）。"
+}

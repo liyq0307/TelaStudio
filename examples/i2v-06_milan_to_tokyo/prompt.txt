@@ -1,0 +1,19 @@
+subject_definitions:
+<Subject 1>: The young Renaissance Italian noblewoman in <Picture 1>, keeping her exact face, fair porcelain skin, hazel-brown eyes, sleek dark chestnut hair parted in the center, thin black horizontal headband, black beaded necklace, deep crimson velvet bodice and slate-blue silk sleeves.
+
+summary:
+[first-and-last-frame + audio generation] One continuous 6-second handheld vertical shot that carries <Subject 1> from the sunlit Milan cafe of <Picture 1> into the rainy neon Tokyo street of <Picture 2>.
+
+retention_analysis:
+<Picture 1> (frame 0): fully_preserved - identical start pose, framing, wardrobe, marble cafe table and golden-hour light.
+<Picture 2> (final frame): fully_preserved - identical end pose, neon-lit rainy street, framing and cool magenta-cyan lighting.
+<Subject 1> (throughout): face, hair, headband, necklace and costume fully_preserved across the whole transition.
+
+detailed_description:
+[Shot 1] Natural handheld vertical smartphone video, 24mm lens. The shot opens exactly on <Picture 1>: <Subject 1> sits at the sunlit Milanese marble cafe table during golden hour, the white ermine beside her. She looks up into the lens with a calm half-smile; as the camera pushes gently toward her face, the warm golden arcade lights behind her stretch into bokeh and sweep past the lens in a soft light-whip. The scene resolves seamlessly into <Picture 2>: she now stands on a rain-wet Tokyo street at night, magenta and cyan neon signs reflected in puddles and on her crimson velvet bodice, fine drizzle catching the light, her chestnut hair lifting slightly in the night breeze. She turns her chin toward the lens and settles exactly into the pose, framing and lighting of <Picture 2>. Skin texture stays crisp throughout, identity never drifts, one continuous shot with no cuts and no morphing.
+
+overall_soundscape:
+Warm Milan cafe murmur and a porcelain clink cross-fading into night rain on asphalt, distant city traffic and faint neon buzz.
+
+non_diegetic_music:
+N/A

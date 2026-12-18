@@ -1,0 +1,22 @@
+subject_definitions:
+<Subject 1> is the young Renaissance Italian noblewoman of the character sheet <Picture 1>: her face, pale porcelain skin, hazel-brown eyes, sleek dark chestnut hair parted sharply in the center and tucked behind her ears, thin black horizontal headband across her forehead, long strand of glossy black beads around her neck, deep crimson velvet square-necked bodice with dark brown embroidered trim, fitted slate-blue silk and crimson-gold brocade Renaissance sleeves, and dark charcoal pleated wool skirt.
+<Subject 2> is the performer in <Video 1>: her body motion, head turns, expression timing, mouth movement, lip-sync, gaze, position and scale in the frame.
+<Subject 3> is the scene of <Video 1>: a bright room with a plain white wall, a close selfie.
+
+summary:
+[video editing + audio reuse] The target video is an edited version of <Video 1>. <Subject 1> from <Picture 1> replaces the performer in <Video 1>, wearing her exact crimson velvet square-necked bodice, slate-blue silk Renaissance sleeves, long black beaded necklace, and thin black forehead headband from <Picture 1>, performing every movement and expression of <Subject 2> in <Subject 3>, with the original sound.
+
+retention_analysis:
+<Video 1> (shot length and original sound): partially_preserved - the shot length and the original sound remain; the original performer and her clothes are not kept.
+<Subject 2> (throughout [Shot 1]): motion_preserved - her head movement, expression timing, mouth movement, lip-sync, gaze, position and scale remain.
+<Subject 3> (throughout [Shot 1]): fully_preserved - the same bright room, plain white wall, soft daylight and camera path as <Video 1>.
+<Subject 1> (throughout [Shot 1]): fully_preserved - her exact face, sleek dark center-parted hair, thin black forehead headband, black beaded necklace, crimson velvet bodice, and slate-blue silk sleeves come cleanly from <Picture 1>.
+
+detailed_description:
+Realistic phone footage in a bright room in soft daylight, filmed as a selfie at arm's length; her hands stay out of view. [Shot 1] <Subject 1> from <Picture 1> replaces the performer in <Video 1> and performs every motion and expression of <Subject 2>, frame by frame, in <Subject 3>. She is framed close from straight ahead, from the top of her head to her chest. She wears her exact deep crimson velvet square-necked Renaissance bodice with dark brown trim, slate-blue silk upper sleeves, long glossy black beaded necklace and thin black horizontal headband from <Picture 1>. Her sleek dark chestnut brown hair is parted sharply in the center and tucked neatly behind her ears. She keeps her front to the camera and never turns. She lip-syncs the vocals in the original sound of <Video 1>; the soundtrack itself is unchanged. The camera starts very close to her face, pulls back, then stays close with a small handheld drift and roll, matching the framing and speed of <Video 1>. Her face is sharp, natural and fully visible in every frame, lit by the same soft daylight as the room, with real skin texture. One continuous shot with no cuts.
+
+overall_soundscape:
+The original sound of <Video 1>: a pop song with a woman's singing voice.
+
+non_diegetic_music:
+N/A
